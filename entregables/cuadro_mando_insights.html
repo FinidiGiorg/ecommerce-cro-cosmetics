@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cuadro de Mando CRO — Ecommerce Cosmética</title>
+<style>
+  :root {
+    --azul:    #2563eb;
+    --azul-cl: #eff6ff;
+    --verde:   #16a34a;
+    --verde-cl:#f0fdf4;
+    --naranja: #ea580c;
+    --naran-cl:#fff7ed;
+    --rojo:    #dc2626;
+    --rojo-cl: #fef2f2;
+    --gris:    #6b7280;
+    --gris-cl: #f9fafb;
+    --border:  #e5e7eb;
+    --txt:     #111827;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #f3f4f6;
+    color: var(--txt);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+    color: #fff;
+    padding: 32px 40px 28px;
+  }
+  header h1 { font-size: 1.9rem; font-weight: 700; margin-bottom: 6px; }
+  header p  { opacity: .85; font-size: .95rem; }
+  header .meta { margin-top: 14px; display: flex; gap: 32px; flex-wrap: wrap; }
+  header .meta span {
+    background: rgba(255,255,255,.15);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: .85rem;
+  }
+
+  nav {
+    background:#fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex; gap: 4px; overflow-x: auto;
+  }
+  nav a {
+    display: inline-block;
+    padding: 12px 14px;
+    text-decoration: none;
+    color: var(--gris);
+    font-size: .85rem;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: color .2s, border-color .2s;
+  }
+  nav a:hover, nav a.active { color: var(--azul); border-bottom-color: var(--azul); }
+
+  main { max-width: 1200px; margin: 0 auto; padding: 32px 40px 60px; }
+
+  /* KPI bar */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+  .kpi {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    border-top: 4px solid var(--azul);
+  }
+  .kpi.green  { border-top-color: var(--verde); }
+  .kpi.orange { border-top-color: var(--naranja); }
+  .kpi.red    { border-top-color: var(--rojo); }
+  .kpi-label  { font-size: .78rem; color: var(--gris); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+  .kpi-value  { font-size: 1.7rem; font-weight: 700; line-height: 1; margin-bottom: 4px; }
+  .kpi-note   { font-size: .78rem; color: var(--gris); }
+
+  /* section cards */
+  section { margin-bottom: 40px; }
+  section h2 {
+    font-size: 1.2rem; font-weight: 700;
+    color: #1e3a5f;
+    border-left: 4px solid var(--azul);
+    padding-left: 12px;
+    margin-bottom: 16px;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 16px;
+  }
+  .card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 10px; }
+
+  /* finding + action two-col */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media(max-width:680px){ .two-col { grid-template-columns: 1fr; } }
+
+  .finding { background: var(--azul-cl); border: 1px solid #bfdbfe; border-radius: 8px; padding: 14px 16px; }
+  .finding strong { display: block; margin-bottom: 6px; color: var(--azul); font-size: .82rem; text-transform: uppercase; }
+  .action  { background: var(--verde-cl); border: 1px solid #bbf7d0; border-radius: 8px; padding: 14px 16px; }
+  .action strong { display: block; margin-bottom: 6px; color: var(--verde); font-size: .82rem; text-transform: uppercase; }
+  .warning { background: var(--naran-cl); border: 1px solid #fed7aa; border-radius: 8px; padding: 14px 16px; margin-top: 12px; font-size: .9rem; }
+  .warning strong { color: var(--naranja); }
+
+  /* priority table */
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  th { background: #f1f5f9; text-align: left; padding: 10px 14px; font-weight: 600; border-bottom: 2px solid var(--border); }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .badge {
+    display: inline-block;
+    font-size: .74rem; font-weight: 600;
+    padding: 2px 9px; border-radius: 99px;
+    text-transform: uppercase;
+  }
+  .badge-high   { background: #fee2e2; color: #b91c1c; }
+  .badge-mid    { background: #fef9c3; color: #92400e; }
+  .badge-low    { background: #d1fae5; color: #065f46; }
+  .badge-blue   { background: #dbeafe; color: #1d4ed8; }
+
+  /* cohort table */
+  .data-table td:nth-child(n+3) { text-align: right; font-variant-numeric: tabular-nums; }
+  .data-table th:nth-child(n+3) { text-align: right; }
+  .hl { font-weight: 700; color: var(--azul); }
+  .hl-r { font-weight: 700; color: var(--rojo); }
+  .hl-g { font-weight: 700; color: var(--verde); }
+
+  footer {
+    text-align: center; font-size: .8rem; color: var(--gris);
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📊 Cuadro de Mando CRO — Ecommerce Cosmética</h1>
+  <p>Análisis completo sobre <strong>ecommerce.DB</strong> · Notebooks Q1–Q12 · Oct 2019 – Feb 2020</p>
+  <div class="meta">
+    <span>📅 Ventana: 5 meses</span>
+    <span>👤 163.936 user_id</span>
+    <span>🛍️ 448.679 sesiones</span>
+    <span>📦 2.095.076 eventos</span>
+    <span>💶 621.327 € facturación</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#kpis" class="active">KPIs</a>
+  <a href="#funnel">Funnel</a>
+  <a href="#carrito">Carrito</a>
+  <a href="#temporal">Temporal</a>
+  <a href="#retencion">Retención</a>
+  <a href="#rfm">RFM</a>
+  <a href="#ltv">Valor 3M</a>
+  <a href="#acciones">Plan de acción</a>
+</nav>
+
+<main>
+
+<!-- ══════════════════════════════════════════════ KPI BAR -->
+<section id="kpis">
+  <h2>KPIs principales del periodo</h2>
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Conversión sesión</div>
+      <div class="kpi-value">3,44 %</div>
+      <div class="kpi-note">Sesiones con purchase / total (Q1)</div>
+    </div>
+    <div class="kpi orange">
+      <div class="kpi-label">Abandono carrito</div>
+      <div class="kpi-value">87,1 %</div>
+      <div class="kpi-note">Sesiones con cart y sin purchase (Q2)</div>
+    </div>
+    <div class="kpi red">
+      <div class="kpi-label">Repite pedido</div>
+      <div class="kpi-value">20,3 %</div>
+      <div class="kpi-note">user_id con ≥ 2 pedidos (Q7)</div>
+    </div>
+    <div class="kpi green">
+      <div class="kpi-label">Facturación total</div>
+      <div class="kpi-value">621 k€</div>
+      <div class="kpi-note">5 meses · ticket medio 40,21 € (Q4)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Ticket de pedido</div>
+      <div class="kpi-value">40,21 €</div>
+      <div class="kpi-note">Facturación / pedidos (Q8)</div>
+    </div>
+    <div class="kpi orange">
+      <div class="kpi-label">Compradores one-shot</div>
+      <div class="kpi-value">79,7 %</div>
+      <div class="kpi-note">1 solo pedido en la ventana (Q7)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Penetración por ID</div>
+      <div class="kpi-value">6,73 %</div>
+      <div class="kpi-note">user_id con purchase / total (Q1)</div>
+    </div>
+    <div class="kpi red">
+      <div class="kpi-label">Retención k=1 (oct)</div>
+      <div class="kpi-value">18,4 %</div>
+      <div class="kpi-note">% C1 que compra el mes siguiente (Q11)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ FUNNEL -->
+<section id="funnel">
+  <h2>Q1–Q3 · Funnel de conversión y drop-off</h2>
+  <div class="card">
+    <h3>Embudo de sesión (KPI oficial)</h3>
+    <table class="data-table">
+      <tr><th>Etapa</th><th>Sesiones</th><th>% base</th><th>% paso anterior</th></tr>
+      <tr><td>Todas las sesiones</td><td>448.679</td><td class="hl">100 %</td><td>—</td></tr>
+      <tr><td>Con view</td><td>423.640</td><td>94,4 %</td><td>94,4 %</td></tr>
+      <tr><td>Con cart</td><td>97.368</td><td class="hl-r">21,7 %</td><td>23,0 %</td></tr>
+      <tr><td>Con purchase</td><td>15.452</td><td class="hl-r">3,44 %</td><td class="hl">15,9 %</td></tr>
+    </table>
+  </div>
+  <div class="two-col">
+    <div class="finding">
+      <strong>🔍 Hallazgo</strong>
+      El drop-off crítico está entre visita y carrito: <strong>78 % de sesiones ni añade</strong>. La mayoría no llega a intención de compra. De quien añade, el 87 % abandona el carrito sin comprar (proxy: sesión con cart y sin purchase).
+    </div>
+    <div class="action">
+      <strong>✅ Acción propuesta</strong>
+      Priorizar <strong>drop-off view→cart</strong> (Q3) antes que optimizar el abandono de carrito. Un 1 % más de sesiones con cart equivale a ~5.500 nuevas sesiones con intención; el 15,9 % de conversión de carrito multiplicaría los pedidos.
+    </div>
+  </div>
+  <div class="warning">
+    <strong>⚠️ Importante:</strong> el 22 % (purchase/cart en filas) y el 13 % (purchase/view en filas) son ratios de <em>líneas de ítem</em>, no de visitas. No mezclar con el 3,44 % de conversión de sesión.
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ CARRITO -->
+<section id="carrito">
+  <h2>Q2 · Abandono de carrito</h2>
+  <div class="card">
+    <h3>Cifras clave del abandono</h3>
+    <table class="data-table">
+      <tr><th>Métrica</th><th>Valor</th><th>Notas</th></tr>
+      <tr><td>Sesiones con cart</td><td>97.368</td><td>21,7 % del total</td></tr>
+      <tr><td>Sesiones que abandonan (cart, sin purchase)</td><td class="hl-r">84.801</td><td class="hl-r">87,1 %</td></tr>
+      <tr><td>Sesiones que compran tras añadir</td><td>12.567</td><td>12,9 %</td></tr>
+      <tr><td>Valor proxy del carrito abandonado</td><td>2.378 k€</td><td>Suma de price en eventos cart (no es facturación perdida segura)</td></tr>
+      <tr><td>Ticket medio sesión abandonada</td><td>28 €</td><td>Vs ticket real de pedido 40 €</td></tr>
+    </table>
+  </div>
+  <div class="two-col">
+    <div class="finding">
+      <strong>🔍 Hallazgo</strong>
+      El abandono real (sesión) es <strong>87 %</strong>, no el 70 % de Baymard (que mide otros sitios con checkout auditable). Aquí no hay checkout en el log. El valor en carrito abandonado es un proxy: el mismo SKU puede comprarse en otra sesión.
+    </div>
+    <div class="action">
+      <strong>✅ Acción propuesta</strong>
+      Sin email ni retargeting en el fichero la acción queda como hipótesis de diseño. KPI a monitorizar: % de sesiones con cart que convierten (hoy 12,9 %). Reducir la fricción en la sesión (velocidad, acceso al carrito) podría moverlo; requiere experimento A/B (Kohavi).
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ TEMPORAL -->
+<section id="temporal">
+  <h2>Q4 · Tendencia temporal — mes y día</h2>
+  <div class="card">
+    <h3>Evolución mensual</h3>
+    <table class="data-table">
+      <tr><th>Mes</th><th>Sesiones</th><th>Conv. sesión</th><th>Facturación</th><th>Ticket</th><th>MoM caja</th></tr>
+      <tr><td>Oct 2019</td><td>87.845</td><td>3,24 %</td><td>116.511 €</td><td>40,94 €</td><td>—</td></tr>
+      <tr><td><strong>Nov 2019</strong></td><td>90.701</td><td class="hl">3,95 %</td><td class="hl">146.491 €</td><td>40,93 €</td><td class="hl-g">+25,7 %</td></tr>
+      <tr><td>Dic 2019</td><td>82.745</td><td>3,42 %</td><td class="hl-r">101.995 €</td><td class="hl-r">36,09 €</td><td class="hl-r">−30,4 %</td></tr>
+      <tr><td>Ene 2020</td><td class="hl">96.939</td><td>3,38 %</td><td>135.047 €</td><td>41,16 €</td><td class="hl-g">+32,4 %</td></tr>
+      <tr><td>Feb 2020</td><td>92.103</td><td>3,26 %</td><td>121.283 €</td><td>40,35 €</td><td>−10,2 %</td></tr>
+    </table>
+  </div>
+  <div class="two-col">
+    <div class="finding">
+      <strong>🔍 Hallazgo — Noviembre</strong>
+      El pico de nov (+26 % caja) se produce con <em>menos</em> user_id activos que oct. No es más tráfico: es mejor conversión de quien entra (3,95 % vs 3,24 %). A nivel diario, el 29-nov (Black Friday) factura 8.357 € pero el 27-ene es el día pico del periodo (10.360 €, 5,95 %).
+    </div>
+    <div class="finding">
+      <strong>🔍 Hallazgo — Hora</strong>
+      R² visitas vs pedidos = <strong>0,99</strong>: la conversión apenas varía por hora (2,4 % a las 23h vs 3,7 % a las 10h). No hay una franja horaria "mala" que reparar. Los festivos rusos convierten <em>peor</em> (2,98 % vs 3,45 % laborable).
+    </div>
+  </div>
+  <div class="two-col">
+    <div class="action">
+      <strong>✅ Acción — Diciembre</strong>
+      La caída de caja en dic no es de conversión (3,42 %, normal), sino de <strong>ticket</strong> (36 € vs 41 €). Investigar mix de SKU y líneas por pedido; posible palanca: bundles de reposición post-navidad.
+    </div>
+    <div class="action">
+      <strong>✅ Acción — No reasignar budget por hora</strong>
+      Sin ads en el fichero, ajustar presupuesto por hora es hipótesis. La palanca real está en volumen de sesiones en horas ya altas (10–12 UTC), no en recuperar las nocturnas.
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ RETENCIÓN -->
+<section id="retencion">
+  <h2>Q7 · Churn, retención y cohortes mes a mes</h2>
+
+  <div class="card">
+    <h3>Compradores: vuelve vs no vuelve (BG/NBD — lifetimes)</h3>
+    <table class="data-table">
+      <tr><th>Grupo</th><th>user_id</th><th>% compradores</th><th>Gasto medio</th><th>Inactivos ≥60d</th><th>p(alive) medio</th></tr>
+      <tr><td><strong>Vuelve (≥2 pedidos)</strong></td><td>2.236</td><td class="hl">20,3 %</td><td class="hl-g">126 €</td><td>34,2 %</td><td>0,681</td></tr>
+      <tr><td><strong>No vuelve (1 pedido)</strong></td><td>8.804</td><td class="hl-r">79,7 %</td><td>38,6 €</td><td>59,7 %</td><td>1,000</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Retención por cohorte — % que compra el mes siguiente (k=1)</h3>
+    <table class="data-table">
+      <tr><th>Cohorte</th><th>n</th><th>% repite en k=1</th><th>% repite en k=2</th><th>% con ≥2 pedidos</th></tr>
+      <tr><td>C1 — Oct 2019</td><td>2.524</td><td class="hl-g">17,8 %</td><td>12,6 %</td><td>34,4 %</td></tr>
+      <tr><td>C2 — Nov 2019</td><td>2.640</td><td class="hl-r">9,3 %</td><td>9,7 %</td><td>24,6 %</td></tr>
+      <tr><td>C3 — Dic 2019</td><td>1.933</td><td>8,9 %</td><td>6,0 %</td><td>16,7 %</td></tr>
+      <tr><td>C4 — Ene 2020</td><td>2.089</td><td>8,9 %</td><td>censura</td><td>14,0 %</td></tr>
+      <tr><td>C5 — Feb 2020</td><td>1.854</td><td>censura</td><td>censura</td><td>5,6 %</td></tr>
+    </table>
+  </div>
+
+  <div class="two-col">
+    <div class="finding">
+      <strong>🔍 Hallazgo</strong>
+      El "54 % inactivos ≥60d" mezcla one-shot (79,7 %), ventana corta y truncamiento. El problema real: <strong>84 % de compradores solo compra en un mes</strong>. La retención k=1 está en 9–18 %; quien repite gasta 3× más (126 € vs 39 €). Nov (Black Friday) capta IDs pero retiene <em>menos</em> que oct.
+    </div>
+    <div class="action">
+      <strong>✅ Acción</strong>
+      KPI de campaña: <strong>% de la cohorte que compra en k=1</strong>, no "inactivos ≥60d". Segmentar: (1) one-shot recientes → cadencia D+30–45; (2) repetidores con p(alive) &lt;0,5 → win-back; (3) Campeones → cross-sell. Sin email en el fichero, la implementación es hipótesis de canal.
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ RFM -->
+<section id="rfm">
+  <h2>Q6 / Q12 · Segmentación RFM</h2>
+  <div class="card">
+    <h3>Segmentos principales (quintiles independientes R×F×M, 125 celdas)</h3>
+    <table>
+      <tr><th>Segmento</th><th>Regla (quintiles)</th><th>~n IDs</th><th>~% caja</th><th>Prioridad</th><th>Palanca</th></tr>
+      <tr>
+        <td><strong>Campeones</strong></td>
+        <td>R≥4, F≥4, M≥4</td><td>~1.650</td><td class="hl-g">~38 %</td>
+        <td><span class="badge badge-high">Alta</span></td>
+        <td>Cross-sell / recomendador (Q10)</td>
+      </tr>
+      <tr>
+        <td><strong>En riesgo</strong></td>
+        <td>R≤2, F≥3</td><td>~1.640</td><td>~14 %</td>
+        <td><span class="badge badge-high">Alta</span></td>
+        <td>Win-back con p(alive) Q7</td>
+      </tr>
+      <tr>
+        <td><strong>Recientes poca freq.</strong></td>
+        <td>R≥4, F≤2</td><td>~990</td><td>~7 %</td>
+        <td><span class="badge badge-mid">Media</span></td>
+        <td>2.º pedido D+30 (Q11)</td>
+      </tr>
+      <tr>
+        <td><strong>Perdidos / fríos</strong></td>
+        <td>R≤2, F≤2</td><td>~2.730</td><td>~17 %</td>
+        <td><span class="badge badge-low">Baja</span></td>
+        <td>No invertir igual que Campeones</td>
+      </tr>
+    </table>
+  </div>
+  <div class="warning">
+    <strong>⚠️ No llamar LTV a la columna M.</strong> Es gasto histórico de 5 meses sin margen ni horizonte futuro (Fader & Hardie). El RFM sirve para <em>priorizar</em>, no para prometer CLV.
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ LTV / VALOR 3M -->
+<section id="ltv">
+  <h2>Q11 · Valor a 3 meses por cohorte (no es CLV)</h2>
+  <div class="card">
+    <h3>Gasto observado en los 3 meses siguientes al 1.er pedido</h3>
+    <table class="data-table">
+      <tr><th>Cohorte</th><th>n</th><th>Gasto k=0 (mes entrada)</th><th>% compra k=1</th><th>Valor 3M medio</th><th>Mediana 3M</th><th>% con € en 3M</th><th>Follow-up</th></tr>
+      <tr><td><strong>C1 — Oct</strong></td><td>2.524</td><td>46 €</td><td class="hl-g">18,4 %</td><td class="hl">26 €</td><td class="hl-r">0 €</td><td>29 %</td><td>Completo</td></tr>
+      <tr><td><strong>C2 — Nov</strong></td><td>2.640</td><td>44 €</td><td>9,6 %</td><td>15 €</td><td class="hl-r">0 €</td><td>21 %</td><td>Completo</td></tr>
+      <tr><td>C3 — Dic</td><td>1.933</td><td>38 €</td><td>8,9 %</td><td colspan="3" style="text-align:center;color:var(--gris)">Censurado (2 meses)</td><td>Parcial</td></tr>
+      <tr><td>C4 — Ene</td><td>2.089</td><td>43 €</td><td>9,1 %</td><td colspan="3" style="text-align:center;color:var(--gris)">Censurado (1 mes)</td><td>Parcial</td></tr>
+      <tr><td>C5 — Feb</td><td>1.854</td><td>42 €</td><td colspan="4" style="text-align:center;color:var(--gris)">Sin follow-up</td><td>—</td></tr>
+    </table>
+  </div>
+  <div class="two-col">
+    <div class="finding">
+      <strong>🔍 Hallazgo</strong>
+      La mediana de valor 3M es <strong>cero</strong> en todas las cohortes medibles: más de la mitad no deja caja después del mes de entrada. El valor medio (26 € en oct, 15 € en nov) lo elevan los pocos que sí repiten. Noviembre capta bien pero retiene peor.
+    </div>
+    <div class="action">
+      <strong>✅ Acción</strong>
+      El KPI de valor no es "LTV = 26 €", es <strong>% que compra en k=1 × ticket de quien vuelve</strong>. Subir el 18 % (oct) o el 9,6 % (nov) en k=1 es la palanca. Quien vuelve gasta ~50–63 € ese mes siguiente: el volumen, no el ticket, es el cuello.
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ PLAN -->
+<section id="acciones">
+  <h2>Plan de acción priorizado</h2>
+  <div class="card">
+    <table>
+      <tr>
+        <th>#</th><th>Acción</th><th>Palanca</th><th>KPI objetivo</th><th>Impacto</th><th>Fuente</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td><strong>Reducir drop-off view → cart</strong><br><small>La mayoría de sesiones no llega ni a añadir. Mejorar ficha de producto, urgencia de stock, CTAs.</small></td>
+        <td><span class="badge badge-blue">Conversión</span></td>
+        <td>% sesiones con cart (hoy 21,7 %)</td>
+        <td><span class="badge badge-high">Alta</span></td>
+        <td>Q1, Q3</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><strong>Aumentar % 2.º pedido en k=1 (D+30–45)</strong><br><small>84 % de compradores es one-shot. Cadencia de reposición a los 30–45 días para la cohorte del mes anterior. Sin email en el log: diseñar el canal primero.</small></td>
+        <td><span class="badge badge-blue">Frecuencia</span></td>
+        <td>% cohorte que compra en k=1 (hoy 9–18 %)</td>
+        <td><span class="badge badge-high">Alta</span></td>
+        <td>Q7, Q11</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><strong>Win-back: repetidores con p(alive) &lt;0,5</strong><br><small>~764 IDs que ya demostraron frecuencia (≥2 pedidos) pero llevan ≥60d sin comprar. Lista corta, alta probabilidad de reactivación.</small></td>
+        <td><span class="badge badge-blue">Frecuencia</span></td>
+        <td>Reactivación de "en riesgo" RFM (R≤2, F≥3)</td>
+        <td><span class="badge badge-mid">Media</span></td>
+        <td>Q6, Q7, Q12</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><strong>Cross-sell en Campeones</strong><br><small>~1.650 IDs con R≥4, F≥4, M≥4 concentran ~38 % de caja. Recomendador item-item (Q10) sobre sus sesiones recientes. No es captación.</small></td>
+        <td><span class="badge badge-blue">Ticket</span></td>
+        <td>AOV de Campeones (hoy ~40 € global)</td>
+        <td><span class="badge badge-mid">Media</span></td>
+        <td>Q8, Q10, Q12</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><strong>Investigar ticket de diciembre</strong><br><small>Dic cae a 36 € vs 41 € en oct/ene/feb. No es de conversión. ¿Menos líneas por pedido o SKU más baratos? Picar mix de category_id en dic para diseñar bundles.</small></td>
+        <td><span class="badge badge-blue">Ticket</span></td>
+        <td>AOV diciembre (hoy 36 €, recuperar a ~40 €)</td>
+        <td><span class="badge badge-mid">Media</span></td>
+        <td>Q4, Q8, Q9</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td><strong>No reasignar budget por hora ni por festivo</strong><br><small>R²=0,99 entre visitas y pedidos por hora: no hay franja horaria claramente rota. Los festivos rusos convierten peor. Acción sería mover presupuesto, pero no hay CPA en el fichero.</small></td>
+        <td>—</td>
+        <td>Evitar gasto innecesario</td>
+        <td><span class="badge badge-low">Baja</span></td>
+        <td>Q4</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Huecos del dato (lo que no se puede calcular aquí)</h3>
+    <table>
+      <tr><th>Métrica del brief</th><th>¿Está en el log?</th><th>Qué haría falta</th></tr>
+      <tr><td>CPA / ROAS</td><td class="hl-r">No</td><td>Datos de inversión en ads</td></tr>
+      <tr><td>Margen</td><td class="hl-r">No</td><td>Coste de producto</td></tr>
+      <tr><td>CLV a 12 meses</td><td class="hl-r">No</td><td>Historial &gt;5 meses + tasa de descuento</td></tr>
+      <tr><td>Canal de origen</td><td class="hl-r">No</td><td>UTM / dimensión de canal en el tracking</td></tr>
+      <tr><td>Checkout (pasos, pago)</td><td class="hl-r">No</td><td>Eventos begin_checkout, payment_info</td></tr>
+      <tr><td>Email / push open rate</td><td class="hl-r">No</td><td>Plataforma de email marketing</td></tr>
+      <tr><td>Devoluciones</td><td class="hl-r">No</td><td>Evento refund / sistema de ERP</td></tr>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Caso 3 · Ecommerce CRO · Dataset REES46 / Open CDP · Oct 2019–Feb 2020 · Generado desde notebooks Q1–Q12
+</footer>
+
+</body>
+</html>

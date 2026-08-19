@@ -1,0 +1,17 @@
+# Datos brutos y procesados pesados
+datos/brutos/*.db
+datos/brutos/*.sqlite
+datos/intermedios/*.pickle
+datos/intermedios/*.pkl
+datos/intermedios/*.parquet
+datos/intermedios/_tmp*
+
+# Entornos Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
