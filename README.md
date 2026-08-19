@@ -6,7 +6,8 @@
 
 ## 📊 Dashboard — Start here
 
-> Open **[`entregables/cuadro_mando_insights.html`](entregables/cuadro_mando_insights.html)** in your browser for the full interactive results: KPIs, funnel, all Q1–Q12 insights and prioritised action plan.
+> **[👉 Ver dashboard interactivo](https://finidigiorg.github.io/ecommerce-cro-cosmetics/entregables/cuadro_mando_insights.html)**  
+> KPIs, funnel, all Q1–Q12 insights and prioritised action plan.
 
 ---
 
